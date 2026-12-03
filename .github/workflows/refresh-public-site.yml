@@ -51,6 +51,7 @@ jobs:
           root = Path('/tmp/prodigital-public')
           root.mkdir(parents=True, exist_ok=True)
           site = 'https://prodigital-agency.github.io/'
+          verification_tag = b'  <meta name="facebook-domain-verification" content="7e4gonvj1nfw0all3vgq0siu7vcbw1">\n'
 
           def materialize(item):
               path, expected = item
@@ -72,6 +73,9 @@ jobs:
                           if attempt == 3:
                               raise
                           time.sleep(2)
+              if path == 'index.html':
+                  assert data.count(verification_tag) <= 1
+                  data = data.replace(verification_tag, b'')
               actual = sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
               assert actual == expected, f'Public file does not match approved source: {path}'
               target = root / path
@@ -80,6 +84,13 @@ jobs:
 
           with ThreadPoolExecutor(max_workers=6) as pool:
               list(pool.map(materialize, manifest.items()))
+          index_path = root / 'index.html'
+          index_data = index_path.read_bytes()
+          assert index_data.count(b'<head>\n') == 1
+          index_data = index_data.replace(b'<head>\n', b'<head>\n' + verification_tag, 1)
+          index_path.write_bytes(index_data)
+          manifest = dict(manifest)
+          manifest['index.html'] = sha1(b'blob ' + str(len(index_data)).encode() + bytes([0]) + index_data).hexdigest()
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
