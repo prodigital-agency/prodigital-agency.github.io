@@ -39,15 +39,15 @@ jobs:
           from urllib.parse import quote
           from urllib.request import Request, urlopen
 
-          encoded = Path('.github/releases/20261125-chernomorets-portfolio.b64').read_text().strip() + '\n'
-          assert sha256(encoded.encode('ascii')).hexdigest() == '0897e3e34ba2cc8247f71a7e5f5659a3a65f9c9fbac8c00eaae5ce16d3f4c0c7', 'Release data checksum mismatch'
+          encoded = Path('.github/releases/20261210-lead-magnet-public-pages.b64').read_text().strip() + '\n'
+          assert sha256(encoded.encode('ascii')).hexdigest() == 'cfc4949ec37c4634976a6f2b806ff1634c1d820f0795b0d97bc5f920d74119d2', 'Release data checksum mismatch'
           release = json.loads(gzip.decompress(base64.b64decode(encoded)))
           assert release['schema'] == 1
-          assert release['approved_commit'] == '38c52bfe8e1256e7641ae6e8a5123fbc2bc61afa'
+          assert release['approved_commit'] == 'fd7ea7952d0b89ad3fef68dc1055a7927eefb93f'
           manifest = release['files']
-          assert len(manifest) == 178
-          assert sum(p.endswith('.html') for p in manifest) == 41
-          assert set(release['patch']) == {'assets/website-portfolio/chernomorets-us-desktop.webp', 'assets/website-portfolio/chernomorets-us-mobile.webp', 'data/websites.json', 'uslugi/razrabotka-saytov/index.html'} and set(release['patch']).issubset(manifest)
+          assert len(manifest) == 180
+          assert sum(p.endswith('.html') for p in manifest) == 43
+          assert set(release['patch']) == {'privacy/index.html', 'data-deletion/index.html'} and set(release['patch']).issubset(manifest)
           root = Path('/tmp/prodigital-public')
           root.mkdir(parents=True, exist_ok=True)
           site = 'https://prodigital-agency.github.io/'
@@ -94,7 +94,7 @@ jobs:
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
-              'main_commit': '38c52bfe8e1256e7641ae6e8a5123fbc2bc61afa',
+              'main_commit': 'fd7ea7952d0b89ad3fef68dc1055a7927eefb93f',
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
