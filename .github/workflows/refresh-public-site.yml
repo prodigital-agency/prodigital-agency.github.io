@@ -39,11 +39,11 @@ jobs:
           from urllib.parse import quote
           from urllib.request import Request, urlopen
 
-          encoded = Path('.github/releases/20261210-lead-magnet-public-pages.b64').read_text().strip() + '\n'
-          assert sha256(encoded.encode('ascii')).hexdigest() == 'cfc4949ec37c4634976a6f2b806ff1634c1d820f0795b0d97bc5f920d74119d2', 'Release data checksum mismatch'
+          encoded = Path('.github/releases/20261212-lead-magnet-firstvds-privacy.b64').read_text().strip() + '\n'
+          assert sha256(encoded.encode('ascii')).hexdigest() == 'f255dafc0b939bfb4bd93a8fba0758aa9110c32f7b792816b292c2ac772b87b5', 'Release data checksum mismatch'
           release = json.loads(gzip.decompress(base64.b64decode(encoded)))
           assert release['schema'] == 1
-          assert release['approved_commit'] == 'fd7ea7952d0b89ad3fef68dc1055a7927eefb93f'
+          assert release['approved_commit'] == 'bf653b660a9e9858b1e3d2086797d3d991a9c827'
           manifest = release['files']
           assert len(manifest) == 180
           assert sum(p.endswith('.html') for p in manifest) == 43
@@ -94,7 +94,7 @@ jobs:
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
-              'main_commit': 'fd7ea7952d0b89ad3fef68dc1055a7927eefb93f',
+              'main_commit': 'bf653b660a9e9858b1e3d2086797d3d991a9c827',
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
