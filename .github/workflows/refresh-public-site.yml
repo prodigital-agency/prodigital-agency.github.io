@@ -39,15 +39,15 @@ jobs:
           from urllib.parse import quote
           from urllib.request import Request, urlopen
 
-          encoded = Path('.github/releases/20261212-lead-magnet-firstvds-privacy.b64').read_text().strip() + '\n'
-          assert sha256(encoded.encode('ascii')).hexdigest() == 'f255dafc0b939bfb4bd93a8fba0758aa9110c32f7b792816b292c2ac772b87b5', 'Release data checksum mismatch'
+          encoded = Path('.github/releases/20261212-meta-legal-name.b64').read_text().strip() + '\n'
+          assert sha256(encoded.encode('ascii')).hexdigest() == '86eb3a59128e7914fd5c1c03fa1eb49590f80b18f590c345b5ebf55ae5cd6513', 'Release data checksum mismatch'
           release = json.loads(gzip.decompress(base64.b64decode(encoded)))
           assert release['schema'] == 1
-          assert release['approved_commit'] == 'bf653b660a9e9858b1e3d2086797d3d991a9c827'
+          assert release['approved_commit'] == '70811507347ef3d0485e5c03f4cbf44cc32fe47a'
           manifest = release['files']
           assert len(manifest) == 180
           assert sum(p.endswith('.html') for p in manifest) == 43
-          assert set(release['patch']) == {'privacy/index.html', 'data-deletion/index.html'} and set(release['patch']).issubset(manifest)
+          assert set(release['patch']) == {'index.html', 'privacy/index.html'} and set(release['patch']).issubset(manifest)
           root = Path('/tmp/prodigital-public')
           root.mkdir(parents=True, exist_ok=True)
           site = 'https://prodigital-agency.github.io/'
@@ -94,7 +94,7 @@ jobs:
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
-              'main_commit': 'bf653b660a9e9858b1e3d2086797d3d991a9c827',
+              'main_commit': '70811507347ef3d0485e5c03f4cbf44cc32fe47a',
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
