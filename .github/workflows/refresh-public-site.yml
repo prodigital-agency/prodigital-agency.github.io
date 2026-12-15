@@ -39,11 +39,11 @@ jobs:
           from urllib.parse import quote
           from urllib.request import Request, urlopen
 
-          encoded = Path('.github/releases/20261215-ai-project-compact.b64').read_text().strip() + '\n'
-          assert sha256(encoded.encode('ascii')).hexdigest() == '6220e9782a406ca1933562e87f21e5f5d834f0bc75a0530bd2781a1f35ad70b0', 'Release data checksum mismatch'
+          encoded = Path('.github/releases/20261215-ai-setup-demo.b64').read_text().strip() + '\n'
+          assert sha256(encoded.encode('ascii')).hexdigest() == '3fd900603fc6df84b34a86f5473ca7da3d7513781565bd2c60571f31252b2a8a', 'Release data checksum mismatch'
           release = json.loads(gzip.decompress(base64.b64decode(encoded)))
           assert release['schema'] == 1
-          assert release['approved_commit'] == 'fd2a451be1b66b5e4a10d30e99c479d28858be6d'
+          assert release['approved_commit'] == 'ab38550902810b5ef32a2719696fbeb222996f13'
           manifest = release['files']
           assert len(manifest) == 183
           assert sum(p.endswith('.html') for p in manifest) == 44
@@ -94,7 +94,7 @@ jobs:
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
-              'main_commit': 'fd2a451be1b66b5e4a10d30e99c479d28858be6d',
+              'main_commit': 'ab38550902810b5ef32a2719696fbeb222996f13',
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
