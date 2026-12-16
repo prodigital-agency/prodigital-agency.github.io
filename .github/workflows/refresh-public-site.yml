@@ -39,15 +39,15 @@ jobs:
           from urllib.parse import quote
           from urllib.request import Request, urlopen
 
-          encoded = Path('.github/releases/20261216-materials.b64').read_text().strip() + '\n'
-          assert sha256(encoded.encode('ascii')).hexdigest() == 'b77d403bb4c31b382daf4c431dc1a8df03ba4c6082b12831b2bfdb4af979993c', 'Release data checksum mismatch'
+          encoded = Path('.github/releases/20261216-header.b64').read_text().strip() + '\n'
+          assert sha256(encoded.encode('ascii')).hexdigest() == 'cc461ec45339888b0aaeee27db10345f2aa05f8bf90e3f4c43bf82d9e8d0a956', 'Release data checksum mismatch'
           release = json.loads(gzip.decompress(base64.b64decode(encoded)))
           assert release['schema'] == 1
-          assert release['approved_commit'] == '7e02aa2c8a7b8bdfd3a0227a8e280f329f5b0008'
+          assert release['approved_commit'] == 'ea8daf385d47f4a8b099c347dbfb5a32e6478dfe'
           manifest = release['files']
           assert len(manifest) == 183
           assert sum(p.endswith('.html') for p in manifest) == 44
-          assert set(release['patch']) == {'keysy/coral-travel-yandex-direkt-turizm/index.html', 'nishi/medicina/index.html', 'strany/oae/index.html', 'claude-guide.html', 'keysy/podbor-psihologov-yandex-direkt-569-rub-lid/index.html', 'keysy/vebinary-nmo-dlya-vrachey-registracii/index.html', '404.html', 'uslugi/razrabotka-saytov/index.html', 'nishi/relokaciya/index.html', 'keysy/carelux-sluhovye-apparaty-yandex-direkt/index.html', 'ai-diagnostika/index.html', 'strany/kazahstan/index.html', 'keysy/bytovaya-tehnika-e-commerce-vk-ads/index.html', 'nishi/e-commerce/index.html', 'keysy/eko-shuby-kazahstan-zayavki-instagram/index.html', 'keysy/vykup-nedvizhimosti-dubai-lidy-meta/index.html', 'keysy/evropa-market-dostavka-produktov-drr-2-68/index.html', 'assets/service-navigation.js', 'nishi/deti-i-obrazovanie/index.html', 'cases-target.html', 'keysy/tibetskaya-medicina-kazahstan-google-ads/index.html', 'nishi/b2b-i-proizvodstvo/index.html', 'assets/service-navigation.css', 'keysy/vnzh-portugaliya-relokaciya-2-usd-lid/index.html', 'strany/rossiya/index.html', 'keysy/vnzh-bali-kitas-meta-5-usd-lid/index.html', 'script.js', 'keysy/premialnaya-kosmetika-yandex-direkt-roas/index.html', 'keysy/bankrotstvo-fizlic-yandex-direkt-cpl-minus-38/index.html', 'keysy/viza-talantov-o1-ssha-meta-lidy/index.html', 'career/index.html', 'keysy/voditelskie-prava-dubai-10-usd-lid/index.html', 'keysy/yuvelirnoe-proizvodstvo-moskva-yandex-direkt/index.html', 'strany/bali/index.html', 'keysy/proizvodstvo-elektroniki-b2b-yandex-direkt-drr/index.html', 'cases-context.html', 'keysy/derevyannye-besedki-belarus-yandex-direkt/index.html', 'uslugi/ai-avtomatizacii-i-agenty/index.html', 'sitemap.xml', 'index.html', 'keysy/arenda-vps-serverov-yandex-direkt/index.html', 'keysy/detskiy-klub-dubai-target/index.html', 'keysy/detskiy-sad-bali-target/index.html', 'keysy/opernaya-akademiya-italiya-zayavki-9-eur/index.html', 'keysy/index.html', 'ai-project-files.html'} and set(release['patch']).issubset(manifest)
+          assert set(release['patch']) == {'404.html', 'ai-diagnostika/index.html', 'ai-project-files.html', 'assets/service-navigation.css', 'assets/service-navigation.js', 'career/index.html', 'career/style.css', 'cases-context.html', 'cases-target.html', 'claude-guide.html', 'index.html', 'keysy/arenda-vps-serverov-yandex-direkt/index.html', 'keysy/bankrotstvo-fizlic-yandex-direkt-cpl-minus-38/index.html', 'keysy/bytovaya-tehnika-e-commerce-vk-ads/index.html', 'keysy/carelux-sluhovye-apparaty-yandex-direkt/index.html', 'keysy/coral-travel-yandex-direkt-turizm/index.html', 'keysy/derevyannye-besedki-belarus-yandex-direkt/index.html', 'keysy/detskiy-klub-dubai-target/index.html', 'keysy/detskiy-sad-bali-target/index.html', 'keysy/eko-shuby-kazahstan-zayavki-instagram/index.html', 'keysy/evropa-market-dostavka-produktov-drr-2-68/index.html', 'keysy/index.html', 'keysy/opernaya-akademiya-italiya-zayavki-9-eur/index.html', 'keysy/podbor-psihologov-yandex-direkt-569-rub-lid/index.html', 'keysy/premialnaya-kosmetika-yandex-direkt-roas/index.html', 'keysy/proizvodstvo-elektroniki-b2b-yandex-direkt-drr/index.html', 'keysy/tibetskaya-medicina-kazahstan-google-ads/index.html', 'keysy/vebinary-nmo-dlya-vrachey-registracii/index.html', 'keysy/viza-talantov-o1-ssha-meta-lidy/index.html', 'keysy/vnzh-bali-kitas-meta-5-usd-lid/index.html', 'keysy/vnzh-portugaliya-relokaciya-2-usd-lid/index.html', 'keysy/voditelskie-prava-dubai-10-usd-lid/index.html', 'keysy/vykup-nedvizhimosti-dubai-lidy-meta/index.html', 'keysy/yuvelirnoe-proizvodstvo-moskva-yandex-direkt/index.html', 'nishi/b2b-i-proizvodstvo/index.html', 'nishi/deti-i-obrazovanie/index.html', 'nishi/e-commerce/index.html', 'nishi/medicina/index.html', 'nishi/relokaciya/index.html', 'strany/bali/index.html', 'strany/kazahstan/index.html', 'strany/oae/index.html', 'strany/rossiya/index.html', 'uslugi/ai-avtomatizacii-i-agenty/index.html', 'uslugi/razrabotka-saytov/index.html'} and set(release['patch']).issubset(manifest)
           root = Path('/tmp/prodigital-public')
           root.mkdir(parents=True, exist_ok=True)
           site = 'https://prodigital-agency.github.io/'
@@ -94,7 +94,7 @@ jobs:
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
-              'main_commit': '7e02aa2c8a7b8bdfd3a0227a8e280f329f5b0008',
+              'main_commit': 'ea8daf385d47f4a8b099c347dbfb5a32e6478dfe',
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
