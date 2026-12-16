@@ -39,15 +39,15 @@ jobs:
           from urllib.parse import quote
           from urllib.request import Request, urlopen
 
-          encoded = Path('.github/releases/20261216-guide-telegram.b64').read_text().strip() + '\n'
-          assert sha256(encoded.encode('ascii')).hexdigest() == '7ff9821cc64ef03ecd5e4331bbed96266173909baa71e801d5ecb3cefae2a98f', 'Release data checksum mismatch'
+          encoded = Path('.github/releases/20261216-materials.b64').read_text().strip() + '\n'
+          assert sha256(encoded.encode('ascii')).hexdigest() == 'b77d403bb4c31b382daf4c431dc1a8df03ba4c6082b12831b2bfdb4af979993c', 'Release data checksum mismatch'
           release = json.loads(gzip.decompress(base64.b64decode(encoded)))
           assert release['schema'] == 1
-          assert release['approved_commit'] == '15d6ef7e2e01da41e969f4154f384652c98360c4'
+          assert release['approved_commit'] == '7e02aa2c8a7b8bdfd3a0227a8e280f329f5b0008'
           manifest = release['files']
           assert len(manifest) == 183
           assert sum(p.endswith('.html') for p in manifest) == 44
-          assert set(release['patch']) == {'index.html', 'privacy/index.html', 'ai-project-files.html', 'ai-project-start.zip', 'ai-files-guide.pdf'} and set(release['patch']).issubset(manifest)
+          assert set(release['patch']) == {'keysy/coral-travel-yandex-direkt-turizm/index.html', 'nishi/medicina/index.html', 'strany/oae/index.html', 'claude-guide.html', 'keysy/podbor-psihologov-yandex-direkt-569-rub-lid/index.html', 'keysy/vebinary-nmo-dlya-vrachey-registracii/index.html', '404.html', 'uslugi/razrabotka-saytov/index.html', 'nishi/relokaciya/index.html', 'keysy/carelux-sluhovye-apparaty-yandex-direkt/index.html', 'ai-diagnostika/index.html', 'strany/kazahstan/index.html', 'keysy/bytovaya-tehnika-e-commerce-vk-ads/index.html', 'nishi/e-commerce/index.html', 'keysy/eko-shuby-kazahstan-zayavki-instagram/index.html', 'keysy/vykup-nedvizhimosti-dubai-lidy-meta/index.html', 'keysy/evropa-market-dostavka-produktov-drr-2-68/index.html', 'assets/service-navigation.js', 'nishi/deti-i-obrazovanie/index.html', 'cases-target.html', 'keysy/tibetskaya-medicina-kazahstan-google-ads/index.html', 'nishi/b2b-i-proizvodstvo/index.html', 'assets/service-navigation.css', 'keysy/vnzh-portugaliya-relokaciya-2-usd-lid/index.html', 'strany/rossiya/index.html', 'keysy/vnzh-bali-kitas-meta-5-usd-lid/index.html', 'script.js', 'keysy/premialnaya-kosmetika-yandex-direkt-roas/index.html', 'keysy/bankrotstvo-fizlic-yandex-direkt-cpl-minus-38/index.html', 'keysy/viza-talantov-o1-ssha-meta-lidy/index.html', 'career/index.html', 'keysy/voditelskie-prava-dubai-10-usd-lid/index.html', 'keysy/yuvelirnoe-proizvodstvo-moskva-yandex-direkt/index.html', 'strany/bali/index.html', 'keysy/proizvodstvo-elektroniki-b2b-yandex-direkt-drr/index.html', 'cases-context.html', 'keysy/derevyannye-besedki-belarus-yandex-direkt/index.html', 'uslugi/ai-avtomatizacii-i-agenty/index.html', 'sitemap.xml', 'index.html', 'keysy/arenda-vps-serverov-yandex-direkt/index.html', 'keysy/detskiy-klub-dubai-target/index.html', 'keysy/detskiy-sad-bali-target/index.html', 'keysy/opernaya-akademiya-italiya-zayavki-9-eur/index.html', 'keysy/index.html', 'ai-project-files.html'} and set(release['patch']).issubset(manifest)
           root = Path('/tmp/prodigital-public')
           root.mkdir(parents=True, exist_ok=True)
           site = 'https://prodigital-agency.github.io/'
@@ -94,7 +94,7 @@ jobs:
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
-              'main_commit': '15d6ef7e2e01da41e969f4154f384652c98360c4',
+              'main_commit': '7e02aa2c8a7b8bdfd3a0227a8e280f329f5b0008',
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
@@ -135,7 +135,7 @@ jobs:
           root = Path('/tmp/prodigital-public')
           site = os.environ['SITE'].rstrip('/') + '/'
           pages = list(root.rglob('*.html'))
-          assets = [root / path for path in ('style.css', 'script.js', 'assets/case-content.js', 'assets/case-catalog.css', 'assets/case-catalog.js', 'assets/home-motion.js', 'assets/metrika.js', 'assets/website-portfolio.css', 'assets/website-portfolio/hero-studio.webp', 'assets/website-portfolio/chernomorets-us-desktop.webp', 'assets/website-portfolio/chernomorets-us-mobile.webp', 'data/websites.json', 'data/cases.json', 'assets/service-navigation.css', 'career/style.css', 'ai-project-start.zip', 'ai-files-guide.pdf')]
+          assets = [root / path for path in ('sitemap.xml', 'assets/service-navigation.js', 'style.css', 'script.js', 'assets/case-content.js', 'assets/case-catalog.css', 'assets/case-catalog.js', 'assets/home-motion.js', 'assets/metrika.js', 'assets/website-portfolio.css', 'assets/website-portfolio/hero-studio.webp', 'assets/website-portfolio/chernomorets-us-desktop.webp', 'assets/website-portfolio/chernomorets-us-mobile.webp', 'data/websites.json', 'data/cases.json', 'assets/service-navigation.css', 'career/style.css', 'ai-project-start.zip', 'ai-files-guide.pdf')]
 
           def verified(page, attempt):
               route = page.relative_to(root).as_posix()
