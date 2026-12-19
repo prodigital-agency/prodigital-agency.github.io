@@ -39,15 +39,15 @@ jobs:
           from urllib.parse import quote
           from urllib.request import Request, urlopen
 
-          encoded = Path('.github/releases/20261219-redesign.b64').read_text().strip() + '\n'
-          assert sha256(encoded.encode('ascii')).hexdigest() == 'f756bebcc50aef2e5ae5989d253c43e92642f78bd7009f05653df463c765ab70', 'Release data checksum mismatch'
+          encoded = Path('.github/releases/20261219-website-portfolio.b64').read_text().strip() + '\n'
+          assert sha256(encoded.encode('ascii')).hexdigest() == '74c156fa628194b855b085de0ee7688aa4b541ab104a9d687b20adfeb234e986', 'Release data checksum mismatch'
           release = json.loads(gzip.decompress(base64.b64decode(encoded)))
           assert release['schema'] == 1
-          assert release['approved_commit'] == '15149ed96310bb99f1e22b8a5c0de6a6fef3e74e'
+          assert release['approved_commit'] == '78b723d76643b2fcb9476f22423a8684042d3a93'
           manifest = release['files']
           assert len(manifest) == 204
           assert sum(p.endswith('.html') for p in manifest) == 51
-          assert set(release['patch']) == {'keysy/proizvodstvo-elektroniki-b2b-yandex-direkt-drr/index.html', 'keysy/detskiy-sad-bali-target/index.html', 'assets/case-catalog.css', 'keysy/opernaya-akademiya-italiya-zayavki-9-eur/index.html', 'keysy/yuvelirnoe-proizvodstvo-moskva-yandex-direkt/index.html', 'keysy/bytovaya-tehnika-e-commerce-vk-ads/index.html', 'keysy/derevyannye-besedki-belarus-yandex-direkt/index.html', 'keysy/vykup-nedvizhimosti-dubai-lidy-meta/index.html', 'nishi/e-commerce/index.html', 'nishi/medicina/index.html', 'cases-context/index.html', 'keysy/coral-travel-yandex-direkt-turizm/index.html', 'keysy/viza-talantov-o1-ssha-meta-lidy/index.html', 'uslugi/razrabotka-saytov/index.html', 'keysy/voditelskie-prava-dubai-10-usd-lid/index.html', 'data-deletion/index.html', 'cases-target/index.html', 'data/cases.json', 'keysy/premialnaya-kosmetika-yandex-direkt-roas/index.html', 'sitemap.xml', 'strany/kazahstan/index.html', 'nishi/relokaciya/index.html', 'ai-project-files/index.html', 'keysy/carelux-sluhovye-apparaty-yandex-direkt/index.html', 'keysy/index.html', 'privacy/index.html', 'nishi/b2b-i-proizvodstvo/index.html', 'nishi/deti-i-obrazovanie/index.html', '404.html', 'claude-guide/index.html', 'strany/oae/index.html', 'style.css', 'keysy/vnzh-bali-kitas-meta-5-usd-lid/index.html', 'keysy/arenda-vps-serverov-yandex-direkt/index.html', 'keysy/vnzh-portugaliya-relokaciya-2-usd-lid/index.html', 'strany/rossiya/index.html', 'ai-assistant/index.html', 'keysy/bankrotstvo-fizlic-yandex-direkt-cpl-minus-38/index.html', 'keysy/detskiy-klub-dubai-target/index.html', 'keysy/tibetskaya-medicina-kazahstan-google-ads/index.html', 'index.html', 'uslugi/ai-avtomatizacii-i-agenty/index.html', 'keysy/vebinary-nmo-dlya-vrachey-registracii/index.html', 'keysy/podbor-psihologov-yandex-direkt-569-rub-lid/index.html', 'strany/bali/index.html', 'keysy/evropa-market-dostavka-produktov-drr-2-68/index.html', 'career/index.html', 'ai-diagnostika/index.html', 'keysy/eko-shuby-kazahstan-zayavki-instagram/index.html', 'reels/index.html'} and set(release['patch']).issubset(manifest)
+          assert set(release['patch']) == {'assets/website-portfolio.css', 'ai-project-files/index.html', 'uslugi/razrabotka-saytov/index.html', 'index.html', 'ai-assistant/index.html', 'reels/index.html'} and set(release['patch']).issubset(manifest)
           root = Path('/tmp/prodigital-public')
           root.mkdir(parents=True, exist_ok=True)
           site = 'https://prodigital-agency.github.io/'
@@ -94,7 +94,7 @@ jobs:
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
-              'main_commit': '15149ed96310bb99f1e22b8a5c0de6a6fef3e74e',
+              'main_commit': '78b723d76643b2fcb9476f22423a8684042d3a93',
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
