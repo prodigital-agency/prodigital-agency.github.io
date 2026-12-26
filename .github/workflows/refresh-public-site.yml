@@ -91,10 +91,24 @@ jobs:
           index_path.write_bytes(index_data)
           manifest = dict(manifest)
           manifest['index.html'] = sha1(b'blob ' + str(len(index_data)).encode() + bytes([0]) + index_data).hexdigest()
+          # One explicitly requested unlisted lead-magnet page. Do not publish any
+          # additional source files or modify the approved site snapshot.
+          extra_path = 'ai-reels-magic/index.html'
+          extra = Path('.github/releases/20261227-ai-reels-magic.html').read_bytes()
+          assert sha256(extra).hexdigest() == '9de08abe6f3684e0c4cde423531e4ef965938261e21ff6ddd90aa8c7be837c3e'
+          assert b'<meta name="robots" content="noindex, follow, noarchive">' in extra
+          assert b'ai-reels-magic' not in (root / 'sitemap.xml').read_bytes()
+          assert extra_path not in manifest
+          extra_target = root / extra_path
+          extra_target.parent.mkdir(parents=True, exist_ok=True)
+          extra_target.write_bytes(extra)
+          manifest[extra_path] = sha1(f'blob {len(extra)}\0'.encode() + extra).hexdigest()
+          assert manifest[extra_path] == '401c4eab5b01348a1999634e064ea06c469ef1b1'
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
               'main_commit': '6722d83617870d12c28f6dd522c40153586fc7a2',
+              'additional_pages': {'ai-reels-magic/index.html': '9108685be02a3becf63644dd544e9d49723c7383'},
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')

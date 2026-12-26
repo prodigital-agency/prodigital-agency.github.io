@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Как оживить свой профиль с помощью ИИ — промпты для Reels | ProDigital</title>
+<meta name="description" content="Пошаговая инструкция: карта персонажа, мобильный профиль, три клипа и монтаж волшебного ролика. Готовые промпты для Gemini, ChatGPT Images и Seedance.">
+<meta name="robots" content="noindex, follow, noarchive">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#080806">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/service-navigation.css">
+<link rel="stylesheet" href="../assets/reels/page.css">
+<script src="../assets/site-address.js"></script>
+<script src="../assets/service-navigation.js" defer></script>
+<script src="../assets/metrika.js" defer></script>
+<style>
+#main.magic-page {--mag:#ff781d;--gold:#ffcf91;--cream:#fcf6ed;--ink:#211911}
+.magic-page a:not(.r-btn){text-decoration:underline;text-underline-offset:3px}
+.magic-page a:not(.r-btn):hover{color:var(--mag)}
+#main.magic-page h2 {margin-top:10px}
+.magic-hero-visual{position:relative;min-width:0;padding:30px 10px 20px;isolation:isolate}
+.magic-hero-visual:before{content:"";position:absolute;inset:-5% -12%;z-index:-1;background:radial-gradient(ellipse at 60% 58%,#a64a2160,transparent 68%)}
+.magic-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:10px}
+.magic-film{background:#211a14;color:#fff8ee;border:1px solid #694b31;border-radius:17px;padding:8px;box-shadow:0 18px 36px #0007;overflow:hidden;transform:rotate(-4deg)}
+.magic-film:nth-child(2){transform:translateY(17px);border-color:#b76a34}
+.magic-film:nth-child(3){transform:translateY(4px) rotate(4deg)}
+.magic-film svg{width:100%;display:block;height:auto;border-radius:11px;background:#e9d8c2}
+.magic-film b{display:block;font-size:clamp(11px,1.2vw,14px);line-height:1.3;margin:12px 3px 4px}
+.magic-film span{color:#ffcf91;font-size:11px;padding-left:3px}
+.magic-visual-caption{margin:42px 0 0;text-align:center;color:#e7c9a6;font-size:13px}
+.magic-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.magic-chips span{border:1px solid #ffffff30;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--gold)}
+.magic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.magic-card{background:white;border-radius:20px;padding:25px;border:1px solid #e1d2c2;box-shadow:0 4px 0 #e9ddcf;min-width:0}
+.magic-card .magic-tag,.magic-tag{color:#a3450d;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.magic-card h3{margin:12px 0 10px!important}
+.magic-card p+p{margin-top:10px}
+.magic-card .r-btn{margin-top:18px}
+.magic-list{padding-left:20px;list-style:decimal}
+.magic-list li{margin-bottom:12px;padding-left:3px}
+.magic-list li::marker{font-weight:800;color:#d65c11}
+.magic-help{padding:20px 24px;background:#ffe8c9;border-radius:15px;border-left:4px solid #e57020;color:#2e2016;margin-top:25px}
+.magic-help.dark{background:#251b12;border:1px solid #b76a34;border-left:4px solid #ff781d;color:#f7e9d6}
+.magic-help p+p{margin-top:10px}.magic-help a{color:inherit}
+.magic-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:24px}
+.magic-stage{padding:20px;border-radius:18px;background:#191611;border:1px solid #ffffff2a;min-width:0}
+.magic-stage strong{font:750 28px/1.1 "Manrope",sans-serif;color:var(--gold)}
+.magic-stage p{margin-top:9px;font-size:15px;color:#ded5c9}
+.magic-flow{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:20px 0 16px}
+.magic-flow span{display:inline-block;background:#f0e4d5;border-radius:8px;font-weight:700;padding:8px 12px;font-size:14px}
+.magic-flow i{font-style:normal;color:#a7460d;font-weight:800}
+.magic-prompts{display:grid;gap:14px;margin-top:25px}
+.magic-prompt{border:1px solid #ffffff28;border-radius:20px;background:#191611;padding:22px;min-width:0}
+.magic-prompt-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.magic-prompt h3{margin:0 0 8px!important;color:#ffcf91}
+.magic-prompt p{color:#ddd2c1;font-size:15px}
+.magic-prompt details{margin-top:15px;border-top:1px solid #ffffff1a;padding-top:12px}
+.magic-prompt summary{cursor:pointer;font-weight:650;font-size:15px;line-height:1.5}
+.magic-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.6;color:#f7ead8;margin:12px 0 4px;padding:16px;background:#0e0c0a;border-radius:13px;user-select:text}
+#main .magic-copy{min-height:44px;padding:10px 16px;font-size:14px}
+.magic-prompt-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.magic-prompt-actions .r-btn{min-height:48px}
+.magic-cost{font-size:15px;line-height:1.55;margin-top:20px}
+.magic-ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:28px 0}
+.magic-idea{padding:19px 22px;border-radius:18px;background:white;border:1px solid #e4d6c5;min-width:0}
+.magic-idea b{display:block;font-size:21px;color:#9c4109;margin-bottom:7px}
+.magic-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.magic-check li{list-style:none;background:#191611;border-radius:13px;padding:15px 15px 15px 44px;position:relative;border:1px solid #ffffff20}
+.magic-check li:before{content:"✓";color:#ffcf91;font-size:18px;position:absolute;left:16px;font-weight:bold}
+.magic-sources{color:#ddd2c1;font-size:14px;margin:22px 0}
+.magic-sources ul{list-style:disc;padding-left:20px}
+.magic-sources li{margin:7px 0}
+.magic-foot{border:1px solid #b76a34;border-radius:24px;padding:28px;background:linear-gradient(140deg,#391c0e,#16110b);margin-top:30px}
+.magic-foot p{max-width:68ch;margin-bottom:20px}
+.magic-steps-number{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:750;color:#a3450d!important}
+.magic-steps-number span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ffdfb5;color:#8d3607}
+@media(max-width:960px){.magic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.magic-hero-visual{padding:14px 5px}.magic-stages{gap:10px}}
+@media(max-width:760px){.magic-grid,.magic-stages,.magic-ideas,.magic-check{grid-template-columns:1fr;gap:12px}.magic-hero-visual{width:min(100%,440px);margin:auto;padding:14px 6px}.magic-film{padding:6px;border-radius:13px}.magic-film b{font-size:12px;margin:9px 2px 3px}.magic-film span{font-size:10px;padding-left:2px}.magic-visual-caption{margin-top:35px}.magic-card{padding:19px}.magic-help{padding:17px 18px}.magic-prompt{padding:17px}.magic-prompt-top{grid-template-columns:1fr;gap:12px}.magic-copy,.magic-prompt-actions .r-btn{width:100%}.magic-prompt pre{font-size:15px;padding:13px}.magic-stages .magic-stage{padding:15px 18px}.magic-foot{padding:20px}.magic-check{padding-left:0}.magic-page .r-two{gap:18px}}
+@media(prefers-reduced-motion:reduce){.magic-page *{scroll-behavior:auto!important;transition:none!important}}
+@media print{.site-header,.footer,.magic-hero-visual,.r-btn,.magic-visual-caption,.r-status{display:none!important}#main.magic-page,.magic-page .r-light,.magic-prompt,.magic-prompt pre,.magic-stage,.magic-help,.magic-foot{background:white!important;color:#111!important}.magic-prompt h3,.magic-prompt p,.magic-stage p,.magic-sources,.magic-card a{color:#111!important}.magic-page .block,.magic-page .r-hero{padding:18px 0}.magic-prompt{break-inside:avoid}.magic-page h1,.magic-page h2{font-size:26pt!important}}
+</style>
+</head><body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../">
+      <img src="../assets/prodigital-logo-wordmark.webp" alt="ProDigital" width="640" height="360" decoding="async">
+    </a>
+    <nav class="nav">
+      <a href="../#services">Услуги</a>
+      <a href="../uslugi/ai-avtomatizacii-i-agenty/" data-goal="click_aiагенты">AI-автоматизации</a>
+      <div class="nav-dropdown">
+        <a class="nav-dropdown-trigger" href="../keysy/">Кейсы</a>
+        <div class="nav-dropdown-menu">
+          <a href="../keysy/">Все кейсы</a>
+          <a href="../cases-context/">Контекстная реклама</a>
+          <a href="../cases-target/">Таргетированная реклама</a>
+        </div>
+      </div>
+      <details class="pd-materials">
+        <summary>Полезные материалы</summary>
+        <div class="pd-links">
+          <a href="../ai-assistant/">Как настроить ИИ-помощника</a>
+          <a href="../reels/">Монтаж разговорных Reels с ИИ</a>
+          <a href="../ai-project-files/">Как безопасно хранить файлы при работе с нейросетями</a>
+          <a href="../claude-guide/">Claude из России</a>
+          <a href="../ai-diagnostika/">Тест: что автоматизировать в бизнесе</a>
+          <a href="../career/">Тест: какая удалённая работа вам подходит</a>
+        </div>
+      </details>
+      <a href="../#contact">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="https://t.me/ka_anisimova" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn btn-primary" href="#prompts">Готовые промпты</a>
+      <button class="mobile-toggle" type="button" data-mobile-toggle aria-label="Открыть меню">☰</button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="container"></div>
+</header>
+<main id="main" tabindex="-1" class="magic-page">
+<section class="r-wrap r-hero">
+<div class="r-intro"><p class="r-kicker">Бесплатная инструкция · ProDigital</p>
+<h1>Как оживить свой профиль <em>с помощью ИИ</em></h1>
+<p class="r-lead">Выйдите из аватарки или распахните собственный Reels как волшебную дверь. Добавьте праздничную магию, движение и звуки — и соберите своё видео без съёмки в студии.</p>
+<div class="magic-chips"><span>9:16 · вертикаль</span><span>3 короткие сцены</span><span>8 готовых промптов</span></div>
+<div class="r-actions"><a href="#prompts" class="r-btn">Забрать промпты ↓</a><a href="#tools" class="r-btn line">Какие ИИ выбрать</a></div>
+<p class="fine">Инструкция бесплатная. Генерации зависят от вашего тарифа, региона и лимитов сервисов.</p></div>
+<div class="magic-hero-visual" role="img" aria-label="Схема ролика: из опубликованного поста открывается дверь, появляется декор, финалом становится сердце на стекле">
+<div class="magic-timeline">
+<div class="magic-film"><svg viewBox="0 0 140 230" aria-hidden="true"><defs><linearGradient id="m1" x2="0" y2="1"><stop stop-color="#fbeede"/><stop offset="1" stop-color="#c38d62"/></linearGradient><linearGradient id="m2" x2="1" y2="1"><stop stop-color="#ffd69c"/><stop offset="1" stop-color="#cb4d0a"/></linearGradient></defs><rect width="140" height="230" fill="url(#m1)"/><rect x="13" y="14" width="114" height="166" rx="7" fill="#fff9ee" stroke="#c9946b"/><circle cx="29" cy="35" r="11" fill="#b96745"/><rect x="45" y="26" width="70" height="6" rx="3" fill="#534238"/><path d="M45 38h54m-76 14h94m-94 7h80" stroke="#ba9b80" stroke-width="3" stroke-linecap="round"/><g fill="#ca9872"><circle cx="28" cy="76" r="8"/><circle cx="49" cy="76" r="8"/><circle cx="70" cy="76" r="8"/><circle cx="91" cy="76" r="8"/></g><rect x="20" y="97" width="30" height="54" rx="2" fill="#85604a"/><rect x="55" y="97" width="30" height="54" rx="2" fill="#22190e"/><rect x="90" y="97" width="30" height="54" rx="2" fill="#d9b78e"/><path d="M55 97l-18 8v55l18-9z" fill="url(#m2)" stroke="#9a4212"/><circle cx="39" cy="132" r="2" fill="#532b17"/><path d="M66 116l4-12 4 12 12 4-12 4-4 12-4-12-12-4z" fill="#fff4c4"/><path d="M0 182h140v48H0z" fill="#a46b42" opacity=".7"/><rect x="84" y="190" width="28" height="25" rx="3" fill="#9d3219"/><path d="M97 190v25m-13-12h28" stroke="#efc876" stroke-width="4"/><circle cx="39" cy="210" r="7" fill="#fbe2b4"/></svg><b>Открываем пост</b><span>01 · выход</span></div>
+<div class="magic-film"><svg viewBox="0 0 140 230" aria-hidden="true"><defs><linearGradient id="m3" x2="0" y2="1"><stop stop-color="#e6c4a2"/><stop offset="1" stop-color="#83502e"/></linearGradient></defs><rect width="140" height="230" fill="url(#m3)"/><rect x="13" y="14" width="114" height="166" rx="7" fill="#fff8e8" opacity=".9"/><circle cx="29" cy="35" r="11" fill="#b96745"/><path d="M46 31h65m-65 10h50m-76 16h94" stroke="#ac8c71" stroke-width="4" stroke-linecap="round"/><rect x="23" y="78" width="91" height="14" rx="5" fill="#c6a886"/><path d="M20 20Q65 50 123 20" fill="none" stroke="#603d20" stroke-width="2"/><g fill="#ffbe60"><circle cx="27" cy="26" r="4"/><circle cx="46" cy="33" r="4"/><circle cx="67" cy="35" r="4"/><circle cx="88" cy="32" r="4"/><circle cx="111" cy="25" r="4"/></g><path d="M0 183h140v47H0z" fill="#8c4e2d"/><path d="M67 75L40 115h16l-29 38h21l-30 40h100l-30-40h21l-28-38h15z" fill="#254639" stroke="#1b332b" stroke-width="2"/><path d="M67 66l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffd56c"/><g fill="#ffb958"><circle cx="62" cy="111" r="3"/><circle cx="54" cy="135" r="4"/><circle cx="88" cy="146" r="4"/><circle cx="41" cy="164" r="4"/><circle cx="70" cy="174" r="3"/><circle cx="94" cy="178" r="4"/></g><rect x="102" y="194" width="24" height="22" rx="3" fill="#bf4a20"/><path d="M113 194v22m-11-11h24" stroke="#f9d082" stroke-width="3"/><g fill="#fff1c8"><circle cx="30" cy="119" r="2"/><circle cx="119" cy="131" r="3"/><circle cx="110" cy="104" r="2"/><circle cx="20" cy="158" r="2"/></g></svg><b>Включаем магию</b><span>02 · эффект</span></div>
+<div class="magic-film"><svg viewBox="0 0 140 230" aria-hidden="true"><defs><linearGradient id="m4" x2="1" y2="1"><stop stop-color="#271e1b"/><stop offset="1" stop-color="#a85530"/></linearGradient><radialGradient id="m5"><stop stop-color="#fff9e3" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="140" height="230" fill="url(#m4)"/><circle cx="20" cy="28" r="10" fill="#ffcf91" opacity=".7"/><circle cx="114" cy="75" r="6" fill="#ffb75c"/><circle cx="30" cy="164" r="15" fill="#ffa954" opacity=".32"/><circle cx="112" cy="172" r="10" fill="#f5d3a0" opacity=".5"/><ellipse cx="70" cy="111" rx="62" ry="73" fill="url(#m5)"/><path d="M70 145C50 129 28 111 36 94c8-17 27-15 34 0 7-15 26-17 34 0 8 17-14 35-34 51z" fill="none" stroke="#fff5d5" stroke-width="4" stroke-linecap="round"/><g fill="#fff4d4"><circle cx="18" cy="98" r="2"/><circle cx="118" cy="117" r="3"/><circle cx="104" cy="23" r="2"/><circle cx="41" cy="56" r="3"/></g><rect x="19" y="194" width="102" height="17" rx="8" fill="#fff9ef" opacity=".9"/><path d="M34 202h72" stroke="#af5321" stroke-width="3" stroke-linecap="round"/></svg><b>Личный финал</b><span>03 · эмоция</span></div>
+</div><p class="magic-visual-caption">Схема трёх кадров · не скриншоты реального видео</p></div>
+</section>
+<section id="tools" class="r-light"><div class="r-wrap block">
+<p class="r-kicker">Задача → инструмент</p><h2>В какой нейросети это сделать?</h2>
+<p class="r-lead">Не обязательно покупать специальный сервис. Начните с той нейросети, которая у вас уже есть, и проверяйте результат короткими сценами.</p>
+<div class="magic-grid">
+<article class="magic-card"><span class="magic-tag">Мой основной вариант</span><h3>Gemini + Nano Banana</h3><p>Сделать карту внешности и декорацию в режиме изображений; затем открыть «Создавайте видео», установить вертикаль и прикрепить референсы. Gemini Omni создаёт отдельные 10-секундные клипы со звуком и умеет продолжать сцену, если функция доступна.</p><p><a href="https://gemini.google/overview/video-generation/" target="_blank" rel="noopener">Возможности видеомодели</a> · <a href="https://gemini.google/overview/image-generation/" target="_blank" rel="noopener">Создание изображений</a></p><a class="r-btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Открыть Gemini ↗</a></article>
+<article class="magic-card"><span class="magic-tag">Удобно, если уже есть ChatGPT</span><h3>ChatGPT Images + видео</h3><p>Подготовить точный внешний вид, карту ракурсов и стену в ChatGPT. Затем оживить кадры в Gemini или другой доступной видеомодели. ChatGPT здесь используется именно для картинок и сценария, а не как обязательный видеогенератор.</p><p><a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt" target="_blank" rel="noopener">Как создавать и менять картинки</a></p><a class="r-btn" href="https://chatgpt.com/" target="_blank" rel="noopener">Открыть ChatGPT ↗</a></article>
+<article class="magic-card"><span class="magic-tag">Альтернатива с длинными сценами</span><h3>Seedream + Seedance</h3><p>Seedream создаёт статичные изображения. Seedance 2.5 может генерировать до 30 секунд одним запросом по спецификации модели; конкретная длительность зависит от площадки. Оба семейства доступны, например, в OpenArt. Проверяйте модель, кредиты и права перед запуском.</p><p><a href="https://seed.bytedance.com/en/seedream5_5" target="_blank" rel="noopener">Seedream</a> · <a href="https://seed.bytedance.com/en/seedance2_5/" target="_blank" rel="noopener">Seedance</a> · <a href="https://openart.ai/suite/pricing" target="_blank" rel="noopener">Тарифы OpenArt</a></p><a class="r-btn" href="https://openart.ai/" target="_blank" rel="noopener">Открыть OpenArt ↗</a></article>
+</div>
+<div class="magic-help"><strong>Что выбрать, если не хочется покупать подписку?</strong><p>Сначала посмотрите, доступна ли генерация видео по вашему тарифу. В моём тесте Gemini получилось создать три клипа по 10 секунд со звуком и собрать 25-секундный ролик. Это пример рабочего процесса, а не обещание одинакового лимита во всех аккаунтах. Gemini Omni требует подходящую подписку; доступ зависит от региона. Seedance и OpenArt могут расходовать платные кредиты. Не запускайте дорогую генерацию, пока не проверили стоимость.</p></div>
+</div></section>
+<section id="prepare" class="r-wrap block"><p class="r-kicker">Сначала подготовка</p><h2>Собираем 4 исходника</h2>
+<div class="r-two"><div><ol class="magic-list">
+<li><b>Селфи анфас при дневном свете:</b> без фильтров, очков и сильных теней.</li>
+<li><b>Фото в три четверти и в полный рост:</b> нужны для естественных поворотов головы и фигуры.</li>
+<li><b>Наряд и реквизит:</b> фото одежды, описание декора, объект, который появится в кадре.</li>
+<li><b>Скриншот мобильного профиля:</b> откройте свой аккаунт с телефона, оставьте аватарку, верхнюю часть и один ряд постов. Используйте публичный вид страницы, закройте личные данные, уведомления и переписки.</li>
+</ol></div><div class="r-panel"><h3>Два изображения перед видео</h3><p>Из первых трёх исходников создайте карту персонажа, чтобы модель лучше сохраняла внешность. Из скриншота — сцену: интерфейс на большой стене и настоящий пол.</p><p>Камеру ставим прямо перед стеной. Заранее выбираем одну дверь: средний закреплённый пост или аватарку. Если открывать пост, точно опишите его изображение.</p><a class="r-btn" href="#p-profile">Промпты для картинок ↓</a></div></div>
+<div class="magic-help dark"><strong>Проверка сходства до траты видеолимита.</strong><p>Сравните крупные ракурсы с настоящими фото. Не пытайтесь исправить всё в видео: сначала утвердите карту внешности и декорацию. Текст интерфейса модель может исказить, поэтому надписи при необходимости лучше восстановить из исходного скриншота в монтаже.</p></div>
+</section>
+<section class="r-light" id="story"><div class="r-wrap block"><p class="r-kicker">Сценарий</p><h2>Один ролик в три этапа</h2><p class="r-lead">Если доступны 20–30 секунд в одной генерации, попробуйте общий промпт. Если нет, соберите три клипа. Для продолжения используйте функцию продления или последний кадр предыдущей сцены.</p>
+<div class="magic-flow" aria-label="Схема переходов"><span>Первый клип</span><i>→</i><span>Последний чёткий кадр</span><i>→</i><span>Следующий клип</span><i>→</i><span>Монтаж</span></div>
+<div class="magic-grid">
+<article class="magic-card"><p class="magic-steps-number"><span>1</span> 0–10 секунд</p><h3>Дверь в профиль</h3><p>Средняя плитка открывается как дверца. Вы выходите на пол, развешиваете огоньки. Первое действие — сразу в первые секунды.</p></article>
+<article class="magic-card"><p class="magic-steps-number"><span>2</span> 10–20 секунд</p><h3>Магическое действие</h3><p>Касаетесь кнопки или коробки, появляется ёлка, букет или продукт. Искры скрывают стык. Помещение и одежда остаются прежними.</p></article>
+<article class="magic-card"><p class="magic-steps-number"><span>3</span> 20–30 секунд</p><h3>Финал крупным планом</h3><p>Подходите ближе, запотеваете стекло дыханием, рисуете сердечко пальцем и улыбаетесь. Можно заменить финал на свой жест.</p></article>
+</div>
+<p class="magic-cost">При клипах другой длительности пропорционально сократите тайминг. В монтаже уберите пустые паузы, оставив действия понятными. 3 × 10 секунд — это исходники около 30 секунд, а не обязательно ровно 30 секунд финального видео.</p>
+</div></section>
+<section id="prompts" class="r-wrap block"><p class="r-kicker">Сохраняйте себе</p><h2>8 готовых промптов</h2><p class="r-lead">Скопируйте нужный запрос, подставьте ваши данные в квадратных скобках и добавьте фотографии. Их можно адаптировать под разные инструменты. Для короткой генерации используйте только описание одной сцены за раз.</p>
+<div class="magic-prompt-actions"><button type="button" id="download-prompts" class="r-btn">↓ Скачать все 8 промптов (.txt)</button><button type="button" id="copy-all" class="r-btn line">Копировать все</button></div>
+<div class="magic-prompts"><article class="magic-prompt"><div class="magic-prompt-top"><div><h3>01 · Карта персонажа</h3><p>3 изображения: селфи, ракурс ¾ и фото в полный рост; дополнительно фото выбранной одежды.</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-profile" aria-label="Скопировать: 01 · Карта персонажа">Копировать</button></div><details open><summary>Открыть текст промпта</summary><pre id="p-profile">Используй приложенные фотографии одного и того же взрослого человека. Создай фотореалистичную карту внешности в одном изображении: слева крупный портрет анфас, по центру портрет в три четверти, справа полный рост в выбранном наряде [описание]. Все ракурсы сохраняют реальные черты лица, форму губ и носа, цвет глаз, причёску и естественные пропорции тела. Нейтральный фон, мягкий дневной свет, натуральная текстура кожи. Не меняй возраст, рост, фигуру и макияж, не добавляй аксессуары без запроса. Не добавляй новые надписи; встроенные маркировки сервиса сохраняй. Если сходство недостаточное, исправь только лицо, остальное оставь. Результат нужен для последующей анимации.</pre></details></article>
+<article class="magic-prompt"><div class="magic-prompt-top"><div><h3>02 · Декорация профиля</h3><p>Скриншот собственной мобильной страницы; выберите плитку-дверь или аватарку.</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-wall" aria-label="Скопировать: 02 · Декорация профиля">Копировать</button></div><details><summary>Открыть текст промпта</summary><pre id="p-wall">Используй приложенный мобильный скриншот моего публичного профиля как точный визуальный референс. Создай вертикальную 9:16 сцену в светлой студии: большая реалистичная стена с интерфейсом профиля, перед ней виден пол и достаточно места для человека. Сохрани имя, структуру верхней части, круглую аватарку, счётчики, ряд закреплённых публикаций и исходные фотографии максимально близко к скриншоту. Средняя прямоугольная плитка закреплённого поста [кратко опиши её] находится на удобной высоте, как закрытая плоская дверца; никаких новых дверей или произвольно добавленных кругов. На полу [реквизит: коробки, блестящие шары, лепестки]. Камера прямо перед стеной, естественный перспективный масштаб, тёплые мягкие тени. Пока без человека. Если надписи не воспроизводятся точно, оставь место для последующего наложения исходного скриншота в редакторе.</pre></details></article>
+<article class="magic-prompt"><div class="magic-prompt-top"><div><h3>03 · Весь ролик одним запросом</h3><p>Для модели, в которой доступна длительность 20–30 секунд; иначе используйте следующие три промпта.</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-one" aria-label="Скопировать: 03 · Весь ролик одним запросом">Копировать</button></div><details><summary>Открыть текст промпта</summary><pre id="p-one">Вертикальный фотореалистичный ролик 9:16, [20–30 секунд, выбрать доступную длительность], одна последовательная история, одна камера на уровне глаз, без внезапной смены света. Референс 1: мой мобильный профиль и выбранная прямоугольная средняя плитка [описание]. Референс 2: карта моей внешности в [наряд]. 0–30% времени: плитка аккуратно распахивается как настоящая дверца на петлях, из-за неё появляются искры, я естественно выхожу на пол, вешаю гирлянду или декор. 30–65%: я касаюсь [кнопки или объекта], рядом появляется [ёлка, букет, праздничный объект], из подарка поднимаются блёстки или снег. 65–100%: камера плавно приближается, я подхожу к стеклу, дышу на него, стекло запотевает, пальцем рисую сердечко и улыбаюсь. Лицо и пропорции остаются узнаваемыми, одежда и декорации не меняются произвольно. Сохрани исходную композицию мобильного профиля. Только естественные звуки действий: щелчок дверцы, шаги, лёгкий звон и шорох; без чужой музыки и речи. Финальные 2 секунды оставь спокойными для монтажа текста. Не добавляй текст призыва в саму генерацию.</pre></details></article>
+<article class="magic-prompt"><div class="magic-prompt-top"><div><h3>04 · Сцена 1 — выход из профиля</h3><p>Прикрепите карту внешности и сцену со скриншотом. Выберите 8–10 с или доступную длительность.</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-scene1" aria-label="Скопировать: 04 · Сцена 1 — выход из профиля">Копировать</button></div><details><summary>Открыть текст промпта</summary><pre id="p-scene1">Вертикальное реалистичное видео 9:16 на [8–10] секунд. Начальный кадр похож на приложенный мобильный профиль, размещённый на высокой стене в студии с видимым полом. Не перерисовывай структуру профиля. Из точно указанной средней прямоугольной плитки [описание] сделай дверцу: её изображение открывается на петлях, за ней тёплое свечение. Я выхожу из этой дверцы, не из случайного круга и не из другой части стены; одна нога естественно касается пола, затем вторая. Мой наряд [описание] и внешность совпадают с картой персонажа. На полу коробки и шары, я поднимаю гирлянду и закрепляю её вдоль стены. Свет гирлянды загорается. В последнюю секунду золотисто-белые искры и лёгкий снег проходят перед объективом справа налево, скрывая стык. Одна камера, естественные пропорции и движения. Без дополнительного текста, речи и фоновой музыки; только синхронные звуки дверцы, шагов и лёгкий праздничный звон.</pre></details></article>
+<article class="magic-prompt"><div class="magic-prompt-top"><div><h3>05 · Сцена 2 — праздничная магия</h3><p>Прикрепите последний хорошо различимый кадр предыдущего клипа и ту же карту персонажа.</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-scene2" aria-label="Скопировать: 05 · Сцена 2 — праздничная магия">Копировать</button></div><details><summary>Открыть текст промпта</summary><pre id="p-scene2">Продолжи предыдущую сцену с приложенного последнего кадра, вертикаль 9:16, [8–10] секунд. В начале искры или снег ещё закрывают объектив и постепенно рассеиваются. Сохрани моё лицо, тот же наряд, положение камеры, стену мобильного профиля и весь оставшийся реквизит. Я касаюсь [кнопки сообщения или подарочной коробки], рядом красиво появляется [нарядная мини-ёлка, букет, праздничный предмет]. Не меняй другие кнопки и не подменяй мир. Я открываю коробку, из неё поднимается мягкое свечение, летят блестки и снег. Движение правдоподобное, лицо видно хотя бы несколько секунд. В конце плавный переход с яркими частицами перед объективом; следующий клип будет крупнее. Синхронные натуральные звуки и магический звон, без речи и фоновой музыки.</pre></details></article>
+<article class="magic-prompt"><div class="magic-prompt-top"><div><h3>06 · Сцена 3 — личный финал</h3><p>Прикрепите последний кадр сцены 2 и карту внешности. Смысл финала можно заменить.</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-scene3" aria-label="Скопировать: 06 · Сцена 3 — личный финал">Копировать</button></div><details><summary>Открыть текст промпта</summary><pre id="p-scene3">Продолжи с последнего кадра предыдущей сцены, 9:16, [8–10] секунд. Светящиеся частицы рассеиваются. Я остаюсь в той же студии, плавно приближаюсь к прозрачному стеклу перед объективом. Камера не скачет. Видны реальные черты лица, естественные губы и улыбка, детализированная кожа, мягкий свет, руки анатомически корректны. Я слегка выдыхаю на стекло, на нём действительно появляется небольшой участок конденсата. Одним пальцем рисую простое сердечко именно на запотевшем стекле; после штриха тепло улыбаюсь в камеру. На заднем плане праздничный декор, но он не закрывает лицо. Без мерцающих нарисованных символов поверх лица, без чужой музыки и речи, только тихое дыхание, касание стекла и мягкий звук мерцания. Последние 2 секунды оставь стабильными для текста, который будет добавлен в монтаже.</pre></details></article>
+<article class="magic-prompt"><div class="magic-prompt-top"><div><h3>07 · Исправляем конкретный дефект</h3><p>Меняйте одну вещь за попытку, чтобы не потерять сходство и удачный монтаж.</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-fix" aria-label="Скопировать: 07 · Исправляем конкретный дефект">Копировать</button></div><details><summary>Открыть текст промпта</summary><pre id="p-fix">Возьми этот удачный клип как референс. Измени только [точный дефект и таймкод, например: 00:01–00:03 дверь должна выходить из центральной прямоугольной плитки, а не из отдельного круга]. Сохрани внешность, одежду, всё окружение, композицию, длительность, движение камеры и звуки, которые уже получились. Не перегенерируй весь сюжет и не добавляй новые объекты. Если модель не умеет локально менять клип, предложи новую генерацию ровно этой сцены по последнему удачному кадру.</pre></details></article>
+<article class="magic-prompt"><div class="magic-prompt-top"><div><h3>08 · Сборка и экспорт</h3><p>Для Codex / Claude Code с доступом к папке и установленным видеоредактором (либо вручную в Edits).</p></div><button class="r-btn line magic-copy" type="button" data-copy="p-edit" aria-label="Скопировать: 08 · Сборка и экспорт">Копировать</button></div><details><summary>Открыть текст промпта</summary><pre id="p-edit">В папке лежат исходные клипы scene-01.mp4, scene-02.mp4, scene-03.mp4. Сначала проверь их формат, фактическую длительность, разрешение и аудиодорожки. Сохрани оригиналы. Подрежь пустые начальные и конечные кадры, склей в указанном порядке на вспышках, снежинках или близком движении, сохрани непрерывность действия. Если нужно, слегка ускорь отдельные участки до общего времени [20–25 секунд], без деформации голоса: при наличии речи сохрани высоту тона. Если обрезки приводят к скачку между сценами, добавь аккуратный переход 0,15–0,3 с. Не перегенерируй звук: оставь разрешённые звуки оригинальных файлов, избегай клиппинга, выровняй громкость. При необходимости добавь мою отдельно записанную озвучку. Не используй музыку конкурента или любую непредоставленную защищённую композицию. Добавь в стабильные последние 2 секунды мой текст [CTA] вне UI-зоны Reels. Экспортируй новый MP4 H.264, AAC, вертикаль 1080×1920 (если источник меньше, это апскейл), сохрани исходную частоту кадров или согласованную 30 fps. Проверь кадры и звук, сообщи реальную длительность; файлы исходников не изменяй.</pre></details></article></div>
+</section>
+<section class="r-light" id="variants"><div class="r-wrap block"><p class="r-kicker">Не только на Новый год</p><h2>Поменяйте идею, а не весь процесс</h2><p class="r-lead">Один и тот же приём работает для личного блога и бизнеса. Меняйте наряд, предмет, который появляется в кадре, и финальное действие.</p>
+<div class="magic-ideas"><article class="magic-idea"><b>Новый год</b><p>Гирлянды, подарки, снег и ёлка. В финале — сердечко на запотевшем стекле или тёплое пожелание.</p></article><article class="magic-idea"><b>14 февраля</b><p>Букет, лепестки и письмо, которое раскрывается. В финале — личное обращение.</p></article><article class="magic-idea"><b>День рождения</b><p>Конфетти, торт и свечи, которые загораются одним касанием. Финал — улыбка и поздравление.</p></article><article class="magic-idea"><b>Запуск продукта</b><p>Выходите с коробкой, открываете её: продукт становится частью сцены. Затем показываете его реальное фото и добавляете текст с призывом.</p></article></div>
+</div></section>
+<section id="finish" class="r-wrap block"><p class="r-kicker">Финальная сборка</p><h2>Склейки, звук и экспорт</h2><p class="r-lead">На телефоне — в Edits или вашем видеоредакторе. На компьютере — в привычном редакторе либо с ИИ-агентом, у которого есть доступ к файлам и монтажным инструментам.</p>
+<div class="r-two"><div class="r-steps"><h3>1. Соедините клипы</h3><p>Положите их на таймлайн в нужном порядке. Точки склейки ищите на вспышке, облаке снега или совпадающем движении. Избегайте внезапной смены лица и реквизита.</p><h3>2. Сохраните живые звуки</h3><p>Оставьте щелчки, шаги и лёгкие праздничные эффекты, если они удачны. Если нужна речь, запишите её своим голосом отдельно. Для музыки используйте только разрешённый вам оригинальный или лицензированный материал; музыку из чужого ролика не копируйте.</p><h3>3. Добавьте текст в редакторе</h3><p>Например: «Хочешь сделать такое видео? Напиши МАГИЯ». Замените слово на своё. Точный текст, надписи профиля и логотипы лучше накладывать отдельно, чтобы модель не искажала буквы.</p><h3>4. Экспортируйте</h3><p>MP4, вертикаль 9:16, 1080 × 1920. Если исходник 720p, увеличенный экспорт не восстанавливает потерянные детали. Сначала посмотрите видео на телефоне со звуком.</p></div><div class="r-panel"><h3>Что проверить перед публикацией</h3><ul class="magic-check" style="grid-template-columns:1fr;padding:0"><li>Выход из выбранного элемента, не из случайной двери.</li><li>Глаза, лицо, руки, наряд узнаваемы на каждом кадре.</li><li>Склейки не выдают смену интерьера.</li><li>Нет громких щелчков на стыках и неразрешённой музыки.</li><li>Текст не закрыт кнопками Reels; соблюдены правила маркировки ИИ-контента.</li></ul><a class="r-btn" href="#p-edit">Промпт для монтажа ↓</a><p class="fine"><a href="https://about.fb.com/news/2025/04/introducing-edits-streamlined-video-creation-app/" target="_blank" rel="noopener">Официальное описание Edits</a></p></div></div>
+<div class="r-faq"><details><summary>Что делать, если Gemini не даёт длинный ролик?</summary><p>Не пытайтесь уместить всё в одну генерацию. Выберите доступную длительность, разделите сюжет на сцены с одним главным действием и состыкуйте их. В Gemini Omni можно попробовать продолжить уже созданный клип, если эта функция доступна вам; иначе сохраните последний кадр и загрузите его как референс.</p></details><details><summary>Если лицо или надписи в профиле изменились?</summary><p>Вернитесь к точной карте персонажа и одному скриншоту. Попробуйте запрос №7 для одной конкретной ошибки. Правки текста лучше делать отдельно в редакторе. Сначала получите удачный черновик, лишь потом расходуйте лимит на улучшение качества.</p></details><details><summary>Можно ли сделать ролик для бизнеса?</summary><p>Да, замените профиль на свою публичную страницу, а праздничный объект — на демонстрацию продукта. Используйте только собственные или разрешённые изображения и видео; проверьте условия коммерческого использования выбранной модели и права на звук. Не выдавайте сгенерированные демонстрации за реальную съёмку.</p></details></div>
+<div class="magic-foot"><h2>Сохраните процесс на будущее</h2><p>Оставьте у себя карту внешности, декорацию, промпты, исходные клипы и финальный MP4. В следующий раз поменяйте сюжет и наряд вместо того, чтобы собирать проект с нуля.</p><a class="r-btn" href="#prompts">Вернуться к промптам ↑</a></div>
+<div class="magic-sources"><p>Справка и ограничения сервисов: <a href="https://gemini.google/overview/video-generation/" target="_blank" rel="noopener">Google Gemini Omni</a>, <a href="https://gemini.google/overview/image-generation/" target="_blank" rel="noopener">Nano Banana</a>, <a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt" target="_blank" rel="noopener">OpenAI Images</a>, <a href="https://seed.bytedance.com/en/seedance2_5/" target="_blank" rel="noopener">ByteDance Seedance</a>, <a href="https://openart.ai/suite/pricing" target="_blank" rel="noopener">OpenArt</a>. Проверено 27.12.2026. Сервисы обновляют модели, лимиты и тарифы.</p></div>
+</section>
+<div class="r-status" role="status" aria-live="polite"></div>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      <div>© ProDigital · Катерина Анисимова</div>
+      <div>Индивидуальный предприниматель Катерина Анисимова</div>
+    </div>
+    <div class="footer-right">
+      <a href="../privacy/">Политика конфиденциальности</a>
+      <div class="footer-disclaimer">* Meta и её продукты Instagram, Facebook признаны экстремистскими организациями и запрещены на территории РФ.</div>
+    </div>
+  </div>
+</footer>
+<script src="../script.js"></script>
+<script>
+(() => {
+  const root = document.querySelector('.magic-page');
+  const status = root.querySelector('.r-status');
+  let timer;
+  const notify = text => { clearTimeout(timer); status.textContent = text; timer = setTimeout(() => {status.textContent='';}, 5500); };
+  const prompts = () => Array.from(root.querySelectorAll('.magic-prompt')).map(el => el.querySelector('h3').textContent + '\n' + el.querySelector('.magic-prompt-top p').textContent + '\n\n' + el.querySelector('pre').textContent).join('\n\n––––––––––––––––––––\n\n');
+  const all = () => 'ProDigital · 8 промптов: как оживить свой профиль с ИИ\nПодставьте свои данные в квадратных скобках. Используйте собственные или разрешённые исходники.\n\n' + prompts();
+  async function copy(text, node) {
+    try { await navigator.clipboard.writeText(text); notify('Готово! Текст скопирован.'); }
+    catch {
+      if (node) {
+        node.closest('details').open = true;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+        notify('Текст выделен. Нажмите «Скопировать».');
+      } else { notify('Не удалось скопировать все. Используйте кнопку «Скачать».'); }
+    }
+  }
+  root.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => { const el = document.getElementById(btn.dataset.copy); copy(el.textContent, el); }));
+  document.getElementById('copy-all').addEventListener('click', () => copy(all()));
+  document.getElementById('download-prompts').addEventListener('click', () => {
+    const blob = new Blob(['\uFEFF', all()], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = 'ProDigital — Волшебные Reels — 8 промптов.txt'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000); notify('Промпты скачаны.');
+  });
+  root.querySelectorAll('a[href^="#p-"]').forEach(link => link.addEventListener('click', () => { const el = document.getElementById(link.hash.slice(1)); if(el) el.closest('details').open = true; }));
+})();
+</script></body></html>
