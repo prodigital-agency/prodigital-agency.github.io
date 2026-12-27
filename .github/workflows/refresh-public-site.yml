@@ -95,7 +95,7 @@ jobs:
           # additional source files or modify the approved site snapshot.
           extra_path = 'ai-reels-magic/index.html'
           extra = Path('.github/releases/20261227-ai-reels-magic.html').read_bytes()
-          assert sha256(extra).hexdigest() == '77dd901555b285a93e3f72fe8277e7a3efd77eb61e2f7827402dacc8e334652f'
+          assert sha256(extra).hexdigest() == '09ac53fcf506bbaa1d78585aa0460967d5a1e622194351c1c5d1bd986d05c938'
           assert b'<meta name="robots" content="noindex, follow, noarchive">' in extra
           assert b'ai-reels-magic' not in (root / 'sitemap.xml').read_bytes()
           assert extra_path not in manifest
@@ -103,7 +103,7 @@ jobs:
           extra_target.parent.mkdir(parents=True, exist_ok=True)
           extra_target.write_bytes(extra)
           manifest[extra_path] = sha1(f'blob {len(extra)}\0'.encode() + extra).hexdigest()
-          assert manifest[extra_path] == '537edebebd747252e31ce5eeb8c1305d9feec8d8'
+          assert manifest[extra_path] == '8ce8e5e7c896a8302df7d855240c08259aa520bd'
           # Only the seven user-approved, compressed tutorial media assets.
           from io import BytesIO
           from zipfile import ZipFile
@@ -125,7 +125,7 @@ jobs:
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
               'main_commit': '6722d83617870d12c28f6dd522c40153586fc7a2',
-              'additional_pages': {'ai-reels-magic/index.html': 'bd26389fa162c4539adaa3cfd80e4802df27bb9d'},
+              'additional_pages': {'ai-reels-magic/index.html': '7a3e541100898f5572f8c6bff1281c17b0ccdf15'},
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
