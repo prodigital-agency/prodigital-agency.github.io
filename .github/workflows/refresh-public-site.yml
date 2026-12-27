@@ -95,7 +95,7 @@ jobs:
           # additional source files or modify the approved site snapshot.
           extra_path = 'ai-reels-magic/index.html'
           extra = Path('.github/releases/20261227-ai-reels-magic.html').read_bytes()
-          assert sha256(extra).hexdigest() == '9de08abe6f3684e0c4cde423531e4ef965938261e21ff6ddd90aa8c7be837c3e'
+          assert sha256(extra).hexdigest() == '77dd901555b285a93e3f72fe8277e7a3efd77eb61e2f7827402dacc8e334652f'
           assert b'<meta name="robots" content="noindex, follow, noarchive">' in extra
           assert b'ai-reels-magic' not in (root / 'sitemap.xml').read_bytes()
           assert extra_path not in manifest
@@ -103,12 +103,29 @@ jobs:
           extra_target.parent.mkdir(parents=True, exist_ok=True)
           extra_target.write_bytes(extra)
           manifest[extra_path] = sha1(f'blob {len(extra)}\0'.encode() + extra).hexdigest()
-          assert manifest[extra_path] == '401c4eab5b01348a1999634e064ea06c469ef1b1'
+          assert manifest[extra_path] == '537edebebd747252e31ce5eeb8c1305d9feec8d8'
+          # Only the seven user-approved, compressed tutorial media assets.
+          from io import BytesIO
+          from zipfile import ZipFile
+          media_bytes = Path('.github/releases/20261227-ai-reels-magic-media.zip').read_bytes()
+          assert sha256(media_bytes).hexdigest() == '9dfd4ac30c8aff30dbc9cf56d3f17332bfb9ffa8b605647c5a9d5f3c976d2938'
+          expected_media = {'example.mp4': '145c7d7fc4a242670cf91e049eefce679f6fc90f76ccaf6278c4c7eef1f8e3a3', 'poster.webp': 'ff1ef25855d1d7bb8976041047c9e2ac414fd9ccc7ae2ed797493a5712acd9ac', 'step-1.webp': '33e3fb1293f43f636c4dfa19f310319f7b6075694bf3f70155222930c769340e', 'step-2.webp': '51586ee1e4a48930680c05694d14d0b86b1b6fd5a056b51cf764212ead22c325', 'step-3.webp': '3884b9ffde0c9eebfef094a86f658371128d0c9e6679d5ae4f6cdab3ad18275d', 'step-4.webp': 'd4ba5bb3a2715678928d925016949f3ace3fdf4debdd2032d9dd66238b734964', 'step-5.webp': '05244efedb9b6db3bb392509839c0ecad46b15e209a634efce08360beea73ad9'}
+          with ZipFile(BytesIO(media_bytes)) as media_zip:
+              assert set(media_zip.namelist()) == set(expected_media) and len(media_zip.namelist()) == len(expected_media)
+              for name, expected_hash in expected_media.items():
+                  data = media_zip.read(name)
+                  assert sha256(data).hexdigest() == expected_hash
+                  path = 'ai-reels-magic/media/' + name
+                  assert path not in manifest
+                  target = root / path
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+                  manifest[path] = sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
               'main_commit': '6722d83617870d12c28f6dd522c40153586fc7a2',
-              'additional_pages': {'ai-reels-magic/index.html': '9108685be02a3becf63644dd544e9d49723c7383'},
+              'additional_pages': {'ai-reels-magic/index.html': 'bd26389fa162c4539adaa3cfd80e4802df27bb9d'},
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
@@ -162,7 +179,9 @@ jobs:
               except OSError:
                   return False
 
-          pending = pages + assets + [root / 'release.json']
+          guide_media = sorted((root / 'ai-reels-magic/media').iterdir())
+          assert len(guide_media) == 7
+          pending = pages + assets + guide_media + [root / 'release.json']
           for attempt in range(5):
               with ThreadPoolExecutor(max_workers=6) as pool:
                   results = list(pool.map(lambda page: verified(page, attempt), pending))
