@@ -53,8 +53,31 @@ jobs:
           site = 'https://prodigital-agency.github.io/'
           verification_tag = b'  <meta name="facebook-domain-verification" content="7e4gonvj1nfw0all3vgq0siu7vcbw1">\n'
 
+          # Replace only the two approved guides and their dedicated assets.
+          from io import BytesIO
+          from zipfile import ZipFile
+          guide_bundle = Path('.github/releases/20270102-agent-guides.zip').read_bytes()
+          assert sha256(guide_bundle).hexdigest() == 'dfe00e0995f0024392e8f70e2588a5847aea519082a14a31f15e8287061e30ce'
+          guide_checksums = {
+              'ai-assistant/index.html': 'e063d9d3d5932da3f59ffcf176d4a85bb7f5d8e1ed00c21f6095d009cff9fc7c',
+              'first-agent/index.html': '44b2fb0e710749dd825c18905345ed87c649826a7c77f6585d6300aa2c2d2225',
+              'first-agent/first-agent.css': '61d47600fdf22517049a3dde6510c391391e45090d9410e6cf3beeae1fe389c6',
+              'assets/agent-guides.css': '1ef922ac52ec542a21346f9b146932f501a0d51d1c45d705c419b5cc2bab0b00',
+              'assets/ai-assistant.css': '846ed89c754bb7062f2904a04994373732946a06831ae154c1b99df88af56a6b',
+              'assets/ai-assistant.js': '76c374ac7c5e2b8504376aaca3f52700c60b8d261e87c37b95ab0665a5f85cab',
+              'assets/guide-team-0.webp': '4d7cd844e41faf710efbd0127f25acc60937e62effc2684304252d7282f67e16',
+          }
+          with ZipFile(BytesIO(guide_bundle)) as bundle:
+              assert sorted(bundle.namelist()) == sorted(guide_checksums)
+              guide_updates = {path: bundle.read(path) for path in guide_checksums}
+          for path, data in guide_updates.items():
+              assert sha256(data).hexdigest() == guide_checksums[path], path
+          assert b'<meta name="robots" content="noindex,follow">' in guide_updates['first-agent/index.html']
+
           def materialize(item):
               path, expected = item
+              if path in guide_updates:
+                  return
               parts = PurePosixPath(path).parts
               assert parts and '..' not in parts and not path.startswith('/')
               assert parts[0] not in { 'previews', 'docs', 'tools', '.github', 'deployment'}
@@ -405,11 +428,16 @@ jobs:
               target.parent.mkdir(parents=True, exist_ok=True)
               target.write_bytes(data)
               manifest[path] = sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+          for path, data in guide_updates.items():
+              target = root / path
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              manifest[path] = sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
           (root / '.nojekyll').touch()
           (root / 'release.json').write_text(json.dumps({
               'approved_commit': release['approved_commit'],
               'main_commit': '6722d83617870d12c28f6dd522c40153586fc7a2',
-              'additional_pages': {'ai-reels-magic/index.html': '7a3e541100898f5572f8c6bff1281c17b0ccdf15', 'first-agent/index.html': 'ce229165b7e53e3e6ffabd6fe82d6b07afeee314'},
+              'additional_pages': {'ai-reels-magic/index.html': '7a3e541100898f5572f8c6bff1281c17b0ccdf15', 'first-agent/index.html': '808b1c4b159e778d8e069ad0980a91f58b613ce3', 'ai-assistant/index.html': '808b1c4b159e778d8e069ad0980a91f58b613ce3'},
               'files': manifest
           }, ensure_ascii=False, indent=2) + '\n')
           print(f'All {len(manifest)} files match the approved source.')
@@ -450,7 +478,7 @@ jobs:
           root = Path('/tmp/prodigital-public')
           site = os.environ['SITE'].rstrip('/') + '/'
           pages = list(root.rglob('*.html'))
-          assets = [root / path for path in ('assets/ai-assistant.css','assets/ai-assistant.js','assets/reels/cards.mp4', 'assets/reels/cards.webp', 'assets/reels/classic.mp4', 'assets/reels/classic.webp', 'assets/reels/clean.webp', 'assets/reels/page.css', 'assets/reels/page.js', 'assets/reels/punch.mp4', 'assets/reels/punch.webp', 'assets/reels/steps.mp4', 'assets/reels/steps.webp', 'reels-start.zip', 'sitemap.xml', 'assets/service-navigation.js', 'style.css', 'script.js', 'assets/case-content.js', 'assets/case-catalog.css', 'assets/case-catalog.js', 'assets/home-motion.js', 'assets/metrika.js', 'assets/website-portfolio.css', 'assets/website-portfolio/hero-studio.webp', 'assets/website-portfolio/chernomorets-us-desktop.webp', 'assets/website-portfolio/chernomorets-us-mobile.webp', 'data/websites.json', 'data/cases.json', 'assets/service-navigation.css', 'career/style.css', 'ai-project-start.zip', 'ai-files-guide.pdf')]
+          assets = [root / path for path in ('assets/agent-guides.css', 'assets/guide-team-0.webp', 'assets/ai-assistant.css','assets/ai-assistant.js','assets/reels/cards.mp4', 'assets/reels/cards.webp', 'assets/reels/classic.mp4', 'assets/reels/classic.webp', 'assets/reels/clean.webp', 'assets/reels/page.css', 'assets/reels/page.js', 'assets/reels/punch.mp4', 'assets/reels/punch.webp', 'assets/reels/steps.mp4', 'assets/reels/steps.webp', 'reels-start.zip', 'sitemap.xml', 'assets/service-navigation.js', 'style.css', 'script.js', 'assets/case-content.js', 'assets/case-catalog.css', 'assets/case-catalog.js', 'assets/home-motion.js', 'assets/metrika.js', 'assets/website-portfolio.css', 'assets/website-portfolio/hero-studio.webp', 'assets/website-portfolio/chernomorets-us-desktop.webp', 'assets/website-portfolio/chernomorets-us-mobile.webp', 'data/websites.json', 'data/cases.json', 'assets/service-navigation.css', 'career/style.css', 'ai-project-start.zip', 'ai-files-guide.pdf')]
 
           def verified(page, attempt):
               route = page.relative_to(root).as_posix()
